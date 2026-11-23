@@ -44,3 +44,8 @@ datasources:
     jsonData:
       nodeGraph:
         enabled: true
+      tracesToLogsV2:
+        customQuery: false
+        datasourceUid: loki
+        filterBySpanID: false
+        filterByTraceID: true
