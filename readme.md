@@ -358,3 +358,14 @@ jsonData:
 readOnly: false
 editable: true
 ```
+
+### Loki - Logs
+
+Collect logs with Loki Docker Driver from all services.
+
+#### Loki Docker Driver
+
+1. Use [YAML anchor and alias](https://support.atlassian.com/bitbucket-cloud/docs/yaml-anchors/) feature to set logging options for each service.
+2. Set [Loki Docker Driver options](https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/)
+   1. loki-url: loki service endpoint
+   2. loki-pipeline-stages: processes multiline log from FastAPI application with multiline and regex stages ([reference](https://grafana.com/docs/loki/latest/clients/promtail/stages/multiline/))
