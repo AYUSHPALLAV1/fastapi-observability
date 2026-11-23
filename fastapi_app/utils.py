@@ -102,3 +102,7 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
                 return route.path, True
 
         return request.url.path, False
+
+
+def metrics(request: Request) -> Response:
+    return Response(generate_latest(REGISTRY), headers={"Content-Type": CONTENT_TYPE_LATEST})
