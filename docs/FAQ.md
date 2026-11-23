@@ -10,3 +10,6 @@
 
 ### Q: Why use code-based instrumentation instead of zero-code?
 **A**: Code-based instrumentation allows adding exemplars to metrics, which enables the metrics-to-traces correlation. Zero-code instrumentation does not support exemplars, so you would lose this powerful debugging capability.
+
+### Q: Why are log levels set to ERROR in the demo endpoints?
+**A**: The demo uses `logging.error()` to ensure logs are visible at the default logging level. In production, you would use appropriate levels (DEBUG, INFO, WARNING, ERROR) based on the significance of each message.
