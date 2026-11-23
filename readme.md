@@ -324,3 +324,7 @@ Receives spans from applications.
 2. Tags: key of tags from the trace, which will be log query criteria if the key exists in the trace
    1. Without as value: use the key as query label
    2. With as value: convert the tag key to another key as query label
+
+Grafana data source setting example:
+
+![Data Source of Tempo: Trace to logs](./images/tempo-trace-to-logs.png)
