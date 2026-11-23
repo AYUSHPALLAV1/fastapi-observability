@@ -13,3 +13,5 @@ from utils import PrometheusMiddleware, metrics, setting_otlp
 APP_NAME = os.environ.get("APP_NAME", "app")
 EXPOSE_PORT = os.environ.get("EXPOSE_PORT", 8000)
 OTLP_GRPC_ENDPOINT = os.environ.get("OTLP_GRPC_ENDPOINT", "tempo:4317")
+
+TARGET_ONE_HOST = os.environ.get("TARGET_ONE_HOST", "app-b")
