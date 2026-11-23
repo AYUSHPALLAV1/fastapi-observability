@@ -49,3 +49,6 @@ REQUESTS_IN_PROGRESS = Gauge(
     "Gauge of requests by method and path currently being processed",
     ["method", "path", "app_name"],
 )
+
+
+class PrometheusMiddleware(BaseHTTPMiddleware):
