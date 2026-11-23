@@ -22,3 +22,8 @@
 - Scale services horizontally
 - Use a proper secrets management solution
 - Configure TLS for all communications
+
+## Technical
+
+### Q: Why does the /metrics endpoint use OpenMetrics format?
+**A**: Standard Prometheus format does not support exemplars. The OpenMetrics format (via `prometheus_client.openmetrics.exposition`) is required to expose trace IDs alongside metrics data points.
