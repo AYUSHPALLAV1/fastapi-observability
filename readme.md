@@ -5,3 +5,5 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
 1. Traces with [Tempo](https://github.com/grafana/tempo) and [OpenTelemetry Python SDK](https://github.com/open-telemetry/opentelemetry-python)
 2. Metrics with [Prometheus](https://prometheus.io/) and [Prometheus Python Client](https://github.com/prometheus/client_python)
 3. Logs with [Loki](https://github.com/grafana/loki)
+
+![Observability Architecture](./images/observability-arch.jpg)
