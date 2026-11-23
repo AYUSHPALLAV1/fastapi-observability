@@ -55,3 +55,10 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
    ```bash
    docker plugin enable loki
    ```
+
+3. Send requests with [siege](https://linux.die.net/man/1/siege) and curl to the FastAPI app
+
+   ```bash
+   bash request-script.sh
+   bash trace.sh
+   ```
