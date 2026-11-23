@@ -95,3 +95,8 @@ async def chain(response: Response):
             "http://localhost:8000/",
             headers=headers,
         )
+    async with httpx.AsyncClient() as client:
+        await client.get(
+            f"http://{TARGET_ONE_HOST}:8000/io_task",
+            headers=headers,
+        )
