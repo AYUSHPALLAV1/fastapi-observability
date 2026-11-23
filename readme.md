@@ -83,3 +83,11 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
    ![FastAPI Monitoring Dashboard](./images/dashboard.png)
 
    The dashboard is also available on [Grafana Dashboards](https://grafana.com/grafana/dashboards/16110).
+
+## Explore with Grafana
+
+Grafana provides a great solution, which could observe specific actions in service between traces, metrics, and logs through trace ID and exemplar.
+
+![Observability Correlations](./images/observability-correlations.jpeg)
+
+Image Source: [Grafana](https://grafana.com/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/)
