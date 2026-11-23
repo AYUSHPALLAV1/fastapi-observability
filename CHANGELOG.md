@@ -16,3 +16,9 @@ All notable changes to this project will be documented in this file.
 - Pre-configured Prometheus scrape jobs
 - Tempo OTLP receiver configuration
 - Grafana auto-provisioning for data sources and dashboards
+
+### Testing
+- siege-based load testing script
+- Locust load testing configuration
+- k6 load testing script
+- Manual trace injection script
