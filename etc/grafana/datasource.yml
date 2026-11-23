@@ -22,3 +22,8 @@ datasources:
     database: ''
     basicAuth: false
     isDefault: true
+    jsonData:
+      exemplarTraceIdDestinations:
+        - datasourceUid: tempo
+          name: TraceID
+      httpMethod: POST
