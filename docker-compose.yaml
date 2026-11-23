@@ -21,3 +21,8 @@ services:
     image: ghcr.io/blueswen/fastapi-observability/app:latest
     ports:
       - "8000:8000"
+    depends_on:
+      - loki
+    environment:
+      APP_NAME: "app-a"
+    logging: *default-logging
