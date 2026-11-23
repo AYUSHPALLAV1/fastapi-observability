@@ -29,3 +29,10 @@ datasources:
       httpMethod: POST
     readOnly: false
     editable: true
+  - uid: tempo
+    orgId: 1
+    name: Tempo
+    type: tempo
+    typeName: Tempo
+    access: proxy
+    url: http://tempo
