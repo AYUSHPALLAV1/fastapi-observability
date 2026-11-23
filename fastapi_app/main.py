@@ -47,3 +47,10 @@ async def read_root():
 async def read_item(item_id: int, q: Optional[str] = None):
     logging.error("items")
     return {"item_id": item_id, "q": q}
+
+
+@app.get("/io_task")
+async def io_task():
+    time.sleep(1)
+    logging.error("io task")
+    return "IO bound task finish!"
