@@ -73,3 +73,5 @@ datasources:
           matcherType: regex
           name: TraceID
           url: $${__value.raw}
+    readOnly: false
+    editable: true
