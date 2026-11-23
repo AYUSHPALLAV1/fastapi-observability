@@ -146,3 +146,7 @@ def setting_otlp(app: ASGIApp, app_name: str, endpoint: str, log_correlation: bo
 
     FastAPIInstrumentor.instrument_app(app, tracer_provider=tracer)
 ```
+
+The following image shows the span info sent to Tempo and queried on Grafana. Trace span info provided by `FastAPIInstrumentor` with trace ID (ef106bd57e5d8223a23ee9e3c93be73b), span id(b4fff543781f9beb), service name(app-a), custom attributes(service.name=app-a) and so on.
+
+![Span Information](./images/span-info.png)
