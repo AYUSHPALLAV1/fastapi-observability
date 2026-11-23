@@ -311,3 +311,16 @@ httpMethod: POST
 readOnly: false
 editable: true
 ```
+
+### Tempo - Traces
+
+Receives spans from applications.
+
+#### Grafana Data Source
+
+[Trace to logs](https://grafana.com/docs/grafana/latest/datasources/tempo/#trace-to-logs) setting:
+
+1. Data source: target log source
+2. Tags: key of tags from the trace, which will be log query criteria if the key exists in the trace
+   1. Without as value: use the key as query label
+   2. With as value: convert the tag key to another key as query label
