@@ -121,3 +121,6 @@ def setting_otlp(app: ASGIApp, app_name: str, endpoint: str, log_correlation: bo
 
     tracer.add_span_processor(BatchSpanProcessor(
         OTLPSpanExporter(endpoint=endpoint, insecure=True)))
+
+    if log_correlation:
+        LoggingInstrumentor().instrument(set_logging_format=True)
