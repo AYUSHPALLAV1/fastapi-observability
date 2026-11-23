@@ -185,3 +185,23 @@ async def chain(response: Response):
 
     return {"path": "/chain"}
 ```
+
+Alternatively, we can use the [instrumentation library for HTTPX](https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-httpx) to instrument HTTPX. Following is the example of using OpenTelemetry HTTPX Instrumentation which will automatically inject trace info to the header.
+
+```py
+import httpx
+from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
+
+HTTPXClientInstrumentor().instrument()
+
+@app.get("/chain")
+async def chain(response: Response):
+    async with httpx.AsyncClient() as client:
+        await client.get(f"http://localhost:8000/")
+    async with httpx.AsyncClient() as client:
+        await client.get(f"http://{TARGET_ONE_HOST}:8000/io_task")
+    async with httpx.AsyncClient() as client:
+        await client.get(f"http://{TARGET_TWO_HOST}:8000/cpu_task")
+
+    return {"path": "/chain"}
+```
