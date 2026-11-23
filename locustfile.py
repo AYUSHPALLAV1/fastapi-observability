@@ -12,3 +12,7 @@ class QuickstartUser(HttpUser):
     @task(5)
     def io_task(self):
         self.client.get("/io_task", name="/io_task")
+
+    @task(5)
+    def cpu_task(self):
+        self.client.get("/cpu_task", name="/cpu_task")
