@@ -82,3 +82,7 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
             span = trace.get_current_span()
             trace_id = trace.format_trace_id(
                 span.get_span_context().trace_id)
+
+            REQUESTS_PROCESSING_TIME.labels(method=method, path=path, app_name=self.app_name).observe(
+                after_time - before_time, exemplar={'TraceID': trace_id}
+            )
