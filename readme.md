@@ -328,3 +328,33 @@ Receives spans from applications.
 Grafana data source setting example:
 
 ![Data Source of Tempo: Trace to logs](./images/tempo-trace-to-logs.png)
+
+Grafana data sources config example:
+
+```yaml
+uid: tempo
+orgId: 1
+name: Tempo
+type: tempo
+typeName: Tempo
+access: proxy
+url: http://tempo
+password: ''
+user: ''
+database: ''
+basicAuth: false
+isDefault: false
+jsonData:
+  nodeGraph:
+    enabled: true
+  tracesToLogsV2:
+    customQuery: false
+    datasourceUid: loki
+    filterBySpanID: false
+    filterByTraceID: true
+    tags:
+      - key: service.name
+        value: compose_service
+readOnly: false
+editable: true
+```
