@@ -31,3 +31,10 @@ docker plugin enable loki
 2. OTLP endpoint is misconfigured — verify `OTLP_GRPC_ENDPOINT` environment variable
 3. Tempo receiver not listening — check `etc/tempo/tempo.yml` has `0.0.0.0:4317`
 4. Network issue — ensure app containers can reach `tempo:4317`
+
+### No Metrics in Prometheus
+
+**Possible causes**:
+1. Prometheus cannot reach app — check `etc/prometheus/prometheus.yml` targets
+2. App `/metrics` endpoint not responding — test with `curl http://localhost:8000/metrics`
+3. Wrong content type — ensure OpenMetrics format is used (not standard Prometheus format)
