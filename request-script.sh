@@ -6,3 +6,4 @@ do
     siege -c 2 -r 5 http://localhost:8000/cpu_task
     siege -c 5 -r 3 http://localhost:8000/random_sleep
     siege -c 2 -r 10 http://localhost:8000/random_status
+    siege -c 2 -r 3 http://localhost:8000/chain
