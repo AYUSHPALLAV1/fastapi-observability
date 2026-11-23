@@ -89,3 +89,9 @@ async def chain(response: Response):
     headers = {}
     inject(headers)  # inject trace info to header
     logging.critical(headers)
+
+    async with httpx.AsyncClient() as client:
+        await client.get(
+            "http://localhost:8000/",
+            headers=headers,
+        )
