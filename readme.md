@@ -209,3 +209,27 @@ async def chain(response: Response):
 #### Metrics
 
 Use [Prometheus Python Client](https://github.com/prometheus/client_python) to generate OpenTelemetry format metric with [exemplars](https://github.com/prometheus/client_python#exemplars) and expose on `/metrics` for Prometheus.
+
+In order to add an exemplar to metrics, we retrieve the trace id from the current span for the exemplar and add the trace id dict to the Histogram or Counter metrics.
+
+```py
+# fastapi_app/utils.py
+
+from opentelemetry import trace
+from prometheus_client import Histogram
+
+REQUESTS_PROCESSING_TIME = Histogram(
+    "fastapi_requests_duration_seconds",
+    "Histogram of requests processing time by path (in seconds)",
+    ["method", "path", "app_name"],
+)
+
+# retrieve trace id for exemplar
+span = trace.get_current_span()
+trace_id = trace.format_trace_id(
+      span.get_span_context().trace_id)
+
+REQUESTS_PROCESSING_TIME.labels(method=method, path=path, app_name=self.app_name).observe(
+      after_time - before_time, exemplar={'TraceID': trace_id}
+)
+```
