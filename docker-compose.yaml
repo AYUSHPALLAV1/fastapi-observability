@@ -61,3 +61,6 @@ services:
     depends_on:
       - loki
     logging: *default-logging
+
+  tempo:
+    image: grafana/tempo:2.7.2
