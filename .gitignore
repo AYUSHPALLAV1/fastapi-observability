@@ -23,3 +23,5 @@ share/python-wheels/
 MANIFEST
 *.manifest
 *.spec
+pip-log.txt
+pip-delete-this-directory.txt
