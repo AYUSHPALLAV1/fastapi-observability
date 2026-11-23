@@ -56,3 +56,10 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
         super().__init__(app)
         self.app_name = app_name
         INFO.labels(app_name=self.app_name).inc()
+
+    async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
+        method = request.method
+        path, is_handled_path = self.get_path(request)
+
+        if not is_handled_path:
+            return await call_next(request)
