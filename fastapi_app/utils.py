@@ -68,3 +68,10 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
             method=method, path=path, app_name=self.app_name).inc()
         REQUESTS.labels(method=method, path=path, app_name=self.app_name).inc()
         before_time = time.perf_counter()
+        try:
+            response = await call_next(request)
+        except BaseException as e:
+            status_code = HTTP_500_INTERNAL_SERVER_ERROR
+            EXCEPTIONS.labels(method=method, path=path, exception_type=type(
+                e).__name__, app_name=self.app_name).inc()
+            raise e from None
