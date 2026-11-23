@@ -7,3 +7,9 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
 3. Logs with [Loki](https://github.com/grafana/loki)
 
 ![Observability Architecture](./images/observability-arch.jpg)
+
+## Table of contents
+- [FastAPI with Observability](#fastapi-with-observability)
+  - [Table of contents](#table-of-contents)
+  - [Quick Start](#quick-start)
+  - [Explore with Grafana](#explore-with-grafana)
