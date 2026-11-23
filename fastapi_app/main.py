@@ -54,3 +54,11 @@ async def io_task():
     time.sleep(1)
     logging.error("io task")
     return "IO bound task finish!"
+
+
+@app.get("/cpu_task")
+async def cpu_task():
+    for i in range(1000):
+        _ = i * i * i
+    logging.error("cpu task")
+    return "CPU bound task finish!"
