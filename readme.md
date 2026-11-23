@@ -13,3 +13,6 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
   - [Table of contents](#table-of-contents)
   - [Quick Start](#quick-start)
   - [Explore with Grafana](#explore-with-grafana)
+    - [Metrics to Traces](#metrics-to-traces)
+    - [Traces to Logs](#traces-to-logs)
+    - [Logs to Traces](#logs-to-traces)
