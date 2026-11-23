@@ -17,3 +17,8 @@ datasources:
     typeName: Prometheus
     access: proxy
     url: http://prometheus:9090
+    password: ''
+    user: ''
+    database: ''
+    basicAuth: false
+    isDefault: true
