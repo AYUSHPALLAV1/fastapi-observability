@@ -27,3 +27,5 @@ datasources:
         - datasourceUid: tempo
           name: TraceID
       httpMethod: POST
+    readOnly: false
+    editable: true
