@@ -61,3 +61,8 @@ datasources:
     typeName: Loki
     access: proxy
     url: http://loki:3100
+    password: ''
+    user: ''
+    database: ''
+    basicAuth: false
+    isDefault: false
