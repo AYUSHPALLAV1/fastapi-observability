@@ -256,3 +256,28 @@ There are two methods to add trace information to spans and logs using the OpenT
 
 1. [Code-based Instrumentation](https://opentelemetry.io/docs/languages/python/instrumentation/): This involves adding trace information to spans, logs, and metrics using the OpenTelemetry Python SDK. It requires more coding effort but allows for the addition of exemplars to metrics. We employ this approach in this project.
 2. [Zero-code Instrumentation](https://opentelemetry.io/docs/zero-code/python/): This method automatically instruments a Python application using instrumentation libraries, but only when the used [frameworks and libraries](https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation#readme) are supported. It simplifies the process by eliminating the need for manual code changes. However, it does not allow for the addition of exemplars to metrics. For more insights into zero-code instrumentation, refer to my other project, [OpenTelemetry APM](https://github.com/blueswen/opentelemetry-apm?tab=readme-ov-file#python---fastapi).
+
+### Prometheus - Metrics
+
+Collects metrics from applications.
+
+#### Prometheus Config
+
+Define all FastAPI applications metrics scrape jobs in `etc/prometheus/prometheus.yml`.
+
+```yaml
+...
+scrape_configs:
+  - job_name: 'app-a'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['app-a:8000']
+  - job_name: 'app-b'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['app-b:8000']
+  - job_name: 'app-c'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['app-c:8000']
+```
