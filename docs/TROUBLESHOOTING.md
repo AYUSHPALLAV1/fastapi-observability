@@ -23,3 +23,11 @@ docker plugin enable loki
 1. Find the process using the port: `lsof -i :8000` (Linux/Mac) or `netstat -ano | findstr :8000` (Windows)
 2. Stop the conflicting process
 3. Or change the port mapping in `docker-compose.yaml`
+
+### No Traces Appearing in Tempo
+
+**Possible causes**:
+1. Tempo is not running — check with `docker compose ps`
+2. OTLP endpoint is misconfigured — verify `OTLP_GRPC_ENDPOINT` environment variable
+3. Tempo receiver not listening — check `etc/tempo/tempo.yml` has `0.0.0.0:4317`
+4. Network issue — ensure app containers can reach `tempo:4317`
