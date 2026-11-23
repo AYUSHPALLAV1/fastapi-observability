@@ -105,3 +105,9 @@ Query: `histogram_quantile(.99,sum(rate(fastapi_requests_duration_seconds_bucket
 Get Trace ID and tags (here is `service.name`) defined in Tempo data source from span, then query with Loki.
 
 ![Traces to Logs](./images/traces-to-logs.png)
+
+### Logs to Traces
+
+Get Trace ID from log (regex defined in Loki data source), then query in Tempo.
+
+![Logs to Traces](./images/logs-to-traces.png)
