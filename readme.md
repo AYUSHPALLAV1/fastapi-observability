@@ -164,3 +164,24 @@ The following image is what the logs look like.
 #### Span Inject
 
 If you want other services to use the same Trace ID, you have to use `inject` function to add current span information to the header. Because OpenTelemetry FastAPI instrumentation only takes care of the asgi app's request and response, it does not affect any other modules or actions like sending HTTP requests to other servers or function calls.
+
+```py
+# fastapi_app/main.py
+
+from opentelemetry.propagate import inject
+
+@app.get("/chain")
+async def chain(response: Response):
+
+    headers = {}
+    inject(headers)  # inject trace info to header
+
+    async with httpx.AsyncClient() as client:
+        await client.get(f"http://localhost:8000/", headers=headers,)
+    async with httpx.AsyncClient() as client:
+        await client.get(f"http://{TARGET_ONE_HOST}:8000/io_task", headers=headers,)
+    async with httpx.AsyncClient() as client:
+        await client.get(f"http://{TARGET_TWO_HOST}:8000/cpu_task", headers=headers,)
+
+    return {"path": "/chain"}
+```
