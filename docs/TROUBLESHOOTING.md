@@ -14,3 +14,12 @@ docker plugin install grafana/loki-docker-driver:3.3.2-amd64 --alias loki --gran
 # Or enable if already installed
 docker plugin enable loki
 ```
+
+### Port Already in Use
+
+**Error**: `Bind for 0.0.0.0:8000 failed: port is already allocated`
+
+**Solution**:
+1. Find the process using the port: `lsof -i :8000` (Linux/Mac) or `netstat -ano | findstr :8000` (Windows)
+2. Stop the conflicting process
+3. Or change the port mapping in `docker-compose.yaml`
