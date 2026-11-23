@@ -27,3 +27,6 @@
 
 ### Q: Why does the /metrics endpoint use OpenMetrics format?
 **A**: Standard Prometheus format does not support exemplars. The OpenMetrics format (via `prometheus_client.openmetrics.exposition`) is required to expose trace IDs alongside metrics data points.
+
+### Q: Why is Tempo configured with endpoint 0.0.0.0 instead of localhost?
+**A**: Starting with Tempo 2.7, OTLP receivers default to localhost for security. Since the FastAPI containers need to reach Tempo over the Docker network (not localhost), we explicitly bind to 0.0.0.0.
