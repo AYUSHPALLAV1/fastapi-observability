@@ -41,3 +41,6 @@ datasources:
     database: ''
     basicAuth: false
     isDefault: false
+    jsonData:
+      nodeGraph:
+        enabled: true
