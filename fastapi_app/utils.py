@@ -63,3 +63,8 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
 
         if not is_handled_path:
             return await call_next(request)
+
+        REQUESTS_IN_PROGRESS.labels(
+            method=method, path=path, app_name=self.app_name).inc()
+        REQUESTS.labels(method=method, path=path, app_name=self.app_name).inc()
+        before_time = time.perf_counter()
