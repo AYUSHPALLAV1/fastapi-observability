@@ -25,3 +25,7 @@ INFO = Gauge(
     "fastapi_app_info", "FastAPI application information.", [
         "app_name"]
 )
+REQUESTS = Counter(
+    "fastapi_requests_total", "Total count of requests by method and path.", [
+        "method", "path", "app_name"]
+)
