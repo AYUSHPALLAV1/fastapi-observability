@@ -27,3 +27,6 @@ opentelemetry-proto==1.33.0
 opentelemetry-sdk==1.33.0
 opentelemetry-semantic-conventions==0.54b0
 opentelemetry-util-http==0.54b0
+packaging==25.0
+prometheus-client==0.21.1
+protobuf==5.29.4
