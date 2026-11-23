@@ -38,3 +38,11 @@ docker plugin enable loki
 1. Prometheus cannot reach app — check `etc/prometheus/prometheus.yml` targets
 2. App `/metrics` endpoint not responding — test with `curl http://localhost:8000/metrics`
 3. Wrong content type — ensure OpenMetrics format is used (not standard Prometheus format)
+
+### Exemplars Not Showing in Grafana
+
+**Possible causes**:
+1. Prometheus not started with `--enable-feature=exemplar-storage`
+2. Using `prometheus_client.generate_latest` instead of `prometheus_client.openmetrics.exposition.generate_latest`
+3. Grafana Prometheus data source missing `exemplarTraceIdDestinations` config
+4. Need to enable "Exemplars" toggle in Grafana query editor
