@@ -9,3 +9,5 @@ import uvicorn
 from fastapi import FastAPI, Response
 from opentelemetry.propagate import inject
 from utils import PrometheusMiddleware, metrics, setting_otlp
+
+APP_NAME = os.environ.get("APP_NAME", "app")
