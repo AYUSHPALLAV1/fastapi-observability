@@ -49,3 +49,6 @@ datasources:
         datasourceUid: loki
         filterBySpanID: false
         filterByTraceID: true
+        tags:
+          - key: service.name
+            value: compose_service
