@@ -105,3 +105,5 @@ async def chain(response: Response):
             f"http://{TARGET_TWO_HOST}:8000/cpu_task",
             headers=headers,
         )
+    logging.info("Chain Finished")
+    return {"path": "/chain"}
