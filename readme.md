@@ -150,3 +150,13 @@ def setting_otlp(app: ASGIApp, app_name: str, endpoint: str, log_correlation: bo
 The following image shows the span info sent to Tempo and queried on Grafana. Trace span info provided by `FastAPIInstrumentor` with trace ID (ef106bd57e5d8223a23ee9e3c93be73b), span id(b4fff543781f9beb), service name(app-a), custom attributes(service.name=app-a) and so on.
 
 ![Span Information](./images/span-info.png)
+
+Log format with trace id and span id, which is overridden by `LoggingInstrumentor``
+
+```txt
+%(asctime)s %(levelname)s [%(name)s] [%(filename)s:%(lineno)d] [trace_id=%(otelTraceID)s span_id=%(otelSpanID)s resource.service.name=%(otelServiceName)s] - %(message)s
+```
+
+The following image is what the logs look like.
+
+![Log With Trace ID And Span ID](./images/log-format.png)
