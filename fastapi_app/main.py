@@ -76,3 +76,9 @@ async def random_sleep(response: Response):
     time.sleep(random.randint(0, 5))
     logging.error("random sleep")
     return {"path": "/random_sleep"}
+
+
+@app.get("/error_test")
+async def error_test(response: Response):
+    logging.error("got error!!!!")
+    raise ValueError("value error")
