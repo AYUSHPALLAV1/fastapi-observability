@@ -22,3 +22,7 @@ All notable changes to this project will be documented in this file.
 - Locust load testing configuration
 - k6 load testing script
 - Manual trace injection script
+
+### CI/CD
+- GitHub Actions workflow for multi-arch Docker builds
+- Automatic push to GitHub Container Registry
