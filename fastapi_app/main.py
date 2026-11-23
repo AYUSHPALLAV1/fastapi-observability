@@ -82,3 +82,10 @@ async def random_sleep(response: Response):
 async def error_test(response: Response):
     logging.error("got error!!!!")
     raise ValueError("value error")
+
+
+@app.get("/chain")
+async def chain(response: Response):
+    headers = {}
+    inject(headers)  # inject trace info to header
+    logging.critical(headers)
