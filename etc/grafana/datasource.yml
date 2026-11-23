@@ -36,3 +36,8 @@ datasources:
     typeName: Tempo
     access: proxy
     url: http://tempo
+    password: ''
+    user: ''
+    database: ''
+    basicAuth: false
+    isDefault: false
