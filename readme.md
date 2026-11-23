@@ -388,3 +388,11 @@ services:
       image: foo
       logging: *default-logging # alias(*): refer to 'default-logging' chunk 
 ```
+
+#### Grafana Data Source
+
+Add a TraceID derived field to extract the trace id and create a Tempo link from the trace id.
+
+Grafana data source setting example:
+
+![Data Source of Loki: Derived fields](./images/loki-derive-fields.png)
