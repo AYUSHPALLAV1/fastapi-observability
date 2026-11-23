@@ -99,3 +99,9 @@ Get Trace ID from an exemplar in metrics, then query in Tempo.
 Query: `histogram_quantile(.99,sum(rate(fastapi_requests_duration_seconds_bucket{app_name="app-a", path!="/metrics"}[1m])) by(path, le))`
 
 ![Metrics to Traces](./images/metrics-to-traces.png)
+
+### Traces to Logs
+
+Get Trace ID and tags (here is `service.name`) defined in Tempo data source from span, then query with Loki.
+
+![Traces to Logs](./images/traces-to-logs.png)
