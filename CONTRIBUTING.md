@@ -17,3 +17,10 @@ Thank you for your interest in contributing to this project!
 3. Run `docker compose up -d` to start all services
 4. Make changes to the FastAPI app in `fastapi_app/`
 5. Rebuild with `docker compose up -d --build`
+
+## Code Style
+
+- Follow PEP 8 for Python code
+- Use type hints where possible
+- Add docstrings to new functions
+- Keep functions focused and small
