@@ -1,0 +1,13 @@
+# Docker Compose Override Example
+# Copy this file to docker-compose.override.yaml and customize
+
+services:
+  app-a:
+    build: ./fastapi_app/
+    # Uncomment to build from source instead of using pre-built image
+    # image: ghcr.io/blueswen/fastapi-observability/app:latest
+    environment:
+      APP_NAME: "app-a"
+      # OTLP_GRPC_ENDPOINT: "tempo:4317"
+      # TARGET_ONE_HOST: "app-b"
+      # TARGET_TWO_HOST: "app-c"
