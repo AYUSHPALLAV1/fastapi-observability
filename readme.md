@@ -43,3 +43,9 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
    # For AMD64
    docker plugin install grafana/loki-docker-driver:3.3.2-amd64 --alias loki --grant-all-permissions
    ```
+
+2. Start all services with docker-compose
+
+   ```bash
+   docker-compose up -d
+   ```
