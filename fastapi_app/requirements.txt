@@ -6,3 +6,5 @@ charset-normalizer==3.4.2
 click==8.2.0
 deprecated==1.2.18
 fastapi==0.115.12
+googleapis-common-protos==1.70.0
+grpcio==1.71.0
