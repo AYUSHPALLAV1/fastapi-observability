@@ -39,3 +39,8 @@ REQUESTS_PROCESSING_TIME = Histogram(
     "Histogram of requests processing time by path (in seconds)",
     ["method", "path", "app_name"],
 )
+EXCEPTIONS = Counter(
+    "fastapi_exceptions_total",
+    "Total count of exceptions raised by path and exception type",
+    ["method", "path", "exception_type", "app_name"],
+)
