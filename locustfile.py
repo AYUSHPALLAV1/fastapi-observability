@@ -8,3 +8,7 @@ class QuickstartUser(HttpUser):
     @task(10)
     def home(self):
         self.client.get("/", name="/home")
+
+    @task(5)
+    def io_task(self):
+        self.client.get("/io_task", name="/io_task")
