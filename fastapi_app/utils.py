@@ -93,3 +93,12 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
                 method=method, path=path, app_name=self.app_name).dec()
 
         return response
+
+    @staticmethod
+    def get_path(request: Request) -> Tuple[str, bool]:
+        for route in request.app.routes:
+            match, child_scope = route.matches(request.scope)
+            if match == Match.FULL:
+                return route.path, True
+
+        return request.url.path, False
