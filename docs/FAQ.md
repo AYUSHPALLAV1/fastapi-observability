@@ -33,3 +33,6 @@
 
 ### Q: What is the purpose of the inject() function in the /chain endpoint?
 **A**: `inject()` adds the W3C Trace Context headers (traceparent, tracestate) to outgoing HTTP requests. Without it, each downstream service would start a new trace instead of continuing the existing one, breaking the distributed trace chain.
+
+### Q: Why use $$ (double dollar sign) in the Docker Compose file?
+**A**: Docker Compose uses $ for variable substitution. To include a literal $ in configuration values (like Loki regex patterns or Grafana derived field URLs), you must escape it as $$.
