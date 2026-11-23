@@ -62,3 +62,10 @@ async def cpu_task():
         _ = i * i * i
     logging.error("cpu task")
     return "CPU bound task finish!"
+
+
+@app.get("/random_status")
+async def random_status(response: Response):
+    response.status_code = random.choice([200, 200, 300, 400, 500])
+    logging.error("random status")
+    return {"path": "/random_status"}
