@@ -109,3 +109,8 @@ def metrics(request: Request) -> Response:
 
 
 def setting_otlp(app: ASGIApp, app_name: str, endpoint: str, log_correlation: bool = True) -> None:
+    # Setting OpenTelemetry
+    # set the service name to show in traces
+    resource = Resource.create(attributes={
+        "service.name": app_name
+    })
