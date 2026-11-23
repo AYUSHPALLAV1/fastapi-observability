@@ -8,3 +8,5 @@ do
     siege -c 2 -r 10 http://localhost:8000/random_status
     siege -c 2 -r 3 http://localhost:8000/chain
     siege -c 1 -r 1 http://localhost:8000/error_test
+    sleep 5
+done
