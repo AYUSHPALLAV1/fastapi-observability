@@ -205,3 +205,7 @@ async def chain(response: Response):
 
     return {"path": "/chain"}
 ```
+
+#### Metrics
+
+Use [Prometheus Python Client](https://github.com/prometheus/client_python) to generate OpenTelemetry format metric with [exemplars](https://github.com/prometheus/client_python#exemplars) and expose on `/metrics` for Prometheus.
