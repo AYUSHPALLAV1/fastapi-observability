@@ -281,3 +281,11 @@ scrape_configs:
     static_configs:
       - targets: ['app-c:8000']
 ```
+
+#### Grafana Data Source
+
+Add an Exemplars which uses the value of `TraceID` label to create a Tempo link.
+
+Grafana data source setting example:
+
+![Data Source of Prometheus: Exemplars](./images/prometheus-exemplars.png)
