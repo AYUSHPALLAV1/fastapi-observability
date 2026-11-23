@@ -436,3 +436,9 @@ grafana:
       - ./etc/dashboards.yaml:/etc/grafana/provisioning/dashboards/dashboards.yaml # dashboard setting
       - ./etc/dashboards:/etc/grafana/dashboards # dashboard json files directory
 ```
+
+## Reference
+
+1. [FastAPI Traces Demo](https://github.com/softwarebloat/python-tracing-demo)
+2. [Waber - A Uber-like (Car-Hailing APP) cloud-native application with OpenTelemetry](https://github.com/Johnny850807/Waber)
+3. [Intro to exemplars, which enable Grafana Tempo's distributed tracing at massive scale](https://grafana.com/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/)
