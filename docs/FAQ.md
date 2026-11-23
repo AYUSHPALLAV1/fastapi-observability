@@ -13,3 +13,12 @@
 
 ### Q: Why are log levels set to ERROR in the demo endpoints?
 **A**: The demo uses `logging.error()` to ensure logs are visible at the default logging level. In production, you would use appropriate levels (DEBUG, INFO, WARNING, ERROR) based on the significance of each message.
+
+### Q: Can I use this setup in production?
+**A**: This project is a demo/reference architecture. For production use, you would need to:
+- Add persistent storage volumes for Prometheus, Tempo, and Loki
+- Configure proper authentication and authorization
+- Set up alerting rules
+- Scale services horizontally
+- Use a proper secrets management solution
+- Configure TLS for all communications
