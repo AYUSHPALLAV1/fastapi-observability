@@ -9,3 +9,11 @@ Thank you for your interest in contributing to this project!
 3. Create a feature branch
 4. Make your changes
 5. Submit a pull request
+
+## Development Setup
+
+1. Install Docker and Docker Compose
+2. Install the Loki Docker Driver plugin
+3. Run `docker compose up -d` to start all services
+4. Make changes to the FastAPI app in `fastapi_app/`
+5. Rebuild with `docker compose up -d --build`
