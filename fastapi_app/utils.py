@@ -29,3 +29,8 @@ REQUESTS = Counter(
     "fastapi_requests_total", "Total count of requests by method and path.", [
         "method", "path", "app_name"]
 )
+RESPONSES = Counter(
+    "fastapi_responses_total",
+    "Total count of responses by method, path and status codes.",
+    ["method", "path", "status_code", "app_name"],
+)
