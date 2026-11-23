@@ -34,3 +34,8 @@ RESPONSES = Counter(
     "Total count of responses by method, path and status codes.",
     ["method", "path", "status_code", "app_name"],
 )
+REQUESTS_PROCESSING_TIME = Histogram(
+    "fastapi_requests_duration_seconds",
+    "Histogram of requests processing time by path (in seconds)",
+    ["method", "path", "app_name"],
+)
