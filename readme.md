@@ -62,3 +62,10 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
    bash request-script.sh
    bash trace.sh
    ```
+
+   Or you can use [Locust](https://locust.io/) to send requests:
+
+   ```bash
+   # install locust first with `pip install locust` if you don't have it
+   locust -f locustfile.py --headless --users 10 --spawn-rate 1 -H http://localhost:8000
+   ```
