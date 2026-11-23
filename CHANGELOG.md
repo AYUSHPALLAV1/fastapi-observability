@@ -10,3 +10,9 @@ All notable changes to this project will be documented in this file.
 - Prometheus metrics with exemplar support
 - Loki log aggregation via Docker Driver
 - Grafana dashboards and data source provisioning
+
+### Infrastructure
+- Docker Compose for multi-service orchestration
+- Pre-configured Prometheus scrape jobs
+- Tempo OTLP receiver configuration
+- Grafana auto-provisioning for data sources and dashboards
