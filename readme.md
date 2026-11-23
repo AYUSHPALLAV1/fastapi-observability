@@ -369,3 +369,22 @@ Collect logs with Loki Docker Driver from all services.
 2. Set [Loki Docker Driver options](https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/)
    1. loki-url: loki service endpoint
    2. loki-pipeline-stages: processes multiline log from FastAPI application with multiline and regex stages ([reference](https://grafana.com/docs/loki/latest/clients/promtail/stages/multiline/))
+
+```yaml
+x-logging: &default-logging # anchor(&): 'default-logging' for defines a chunk of configuration
+  driver: loki
+  options:
+    loki-url: 'http://localhost:3100/api/prom/push'
+    loki-pipeline-stages: |
+      - multiline:
+          firstline: '^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}:\d{2}'
+          max_wait_time: 3s
+      - regex:
+          expression: '^(?P<time>\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}:\d{2},\d{3}) (?P<message>(?s:.*))$$'
+# Use $$ (double-dollar sign) when your configuration needs a literal dollar sign.
+
+services:
+   foo:
+      image: foo
+      logging: *default-logging # alias(*): refer to 'default-logging' chunk 
+```
