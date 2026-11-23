@@ -5,3 +5,4 @@ import time
 from typing import Optional
 
 import httpx
+import uvicorn
