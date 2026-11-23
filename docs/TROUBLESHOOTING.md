@@ -46,3 +46,11 @@ docker plugin enable loki
 2. Using `prometheus_client.generate_latest` instead of `prometheus_client.openmetrics.exposition.generate_latest`
 3. Grafana Prometheus data source missing `exemplarTraceIdDestinations` config
 4. Need to enable "Exemplars" toggle in Grafana query editor
+
+### Logs Not Appearing in Loki
+
+**Possible causes**:
+1. Loki Docker Driver not installed or disabled
+2. `loki-url` incorrect in `x-logging` anchor
+3. Loki service not running
+4. Pipeline stages regex not matching log format
