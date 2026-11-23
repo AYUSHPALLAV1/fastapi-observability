@@ -52,3 +52,5 @@ datasources:
         tags:
           - key: service.name
             value: compose_service
+    readOnly: false
+    editable: true
