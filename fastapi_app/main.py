@@ -35,3 +35,9 @@ class EndpointFilter(logging.Filter):
 
 # Filter out /endpoint
 logging.getLogger("uvicorn.access").addFilter(EndpointFilter())
+
+
+@app.get("/")
+async def read_root():
+    logging.error("Hello World")
+    return {"Hello": "World"}
