@@ -26,3 +26,14 @@ services:
     environment:
       APP_NAME: "app-a"
     logging: *default-logging
+
+  app-b:
+    # build: ./fastapi_app/
+    image: ghcr.io/blueswen/fastapi-observability/app:latest
+    ports:
+      - "8001:8000"
+    depends_on:
+      - loki
+    environment:
+      APP_NAME: "app-b"
+    logging: *default-logging
