@@ -24,3 +24,13 @@ Thank you for your interest in contributing to this project!
 - Use type hints where possible
 - Add docstrings to new functions
 - Keep functions focused and small
+
+## Commit Messages
+
+Use conventional commit format:
+- `feat:` for new features
+- `fix:` for bug fixes
+- `docs:` for documentation
+- `chore:` for maintenance
+- `ci:` for CI/CD changes
+- `test:` for test changes
