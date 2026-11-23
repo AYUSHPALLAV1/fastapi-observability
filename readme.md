@@ -289,3 +289,25 @@ Add an Exemplars which uses the value of `TraceID` label to create a Tempo link.
 Grafana data source setting example:
 
 ![Data Source of Prometheus: Exemplars](./images/prometheus-exemplars.png)
+
+Grafana data sources config example:
+
+```yaml
+name: Prometheus
+type: prometheus
+typeName: Prometheus
+access: proxy
+url: http://prometheus:9090
+password: ''
+user: ''
+database: ''
+basicAuth: false
+isDefault: true
+jsonData:
+exemplarTraceIdDestinations:
+   - datasourceUid: tempo
+      name: TraceID
+httpMethod: POST
+readOnly: false
+editable: true
+```
