@@ -54,3 +54,16 @@ docker plugin enable loki
 2. `loki-url` incorrect in `x-logging` anchor
 3. Loki service not running
 4. Pipeline stages regex not matching log format
+
+### Cross-Correlation Links Not Working
+
+**Metrics → Traces**:
+- Check Prometheus data source has `exemplarTraceIdDestinations` with Tempo UID
+
+**Traces → Logs**:
+- Check Tempo data source has `tracesToLogsV2` with Loki UID
+- Verify tag mapping: `service.name` → `compose_service`
+
+**Logs → Traces**:
+- Check Loki data source has derived field with regex `(?:trace_id)=(\w+)`
+- Verify derived field links to Tempo UID
