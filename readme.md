@@ -421,3 +421,18 @@ jsonData:
 readOnly: false
 editable: true
 ```
+
+### Grafana
+
+1. Add Prometheus, Tempo, and Loki to the data source with config file `etc/grafana/datasource.yml`.
+2. Load predefined dashboard with `etc/dashboards.yaml` and `etc/dashboards/fastapi-observability.json`.
+
+```yaml
+# grafana in docker-compose.yaml
+grafana:
+   image: grafana/grafana:12.0.0
+   volumes:
+      - ./etc/grafana/:/etc/grafana/provisioning/datasources # data sources
+      - ./etc/dashboards.yaml:/etc/grafana/provisioning/dashboards/dashboards.yaml # dashboard setting
+      - ./etc/dashboards:/etc/grafana/dashboards # dashboard json files directory
+```
