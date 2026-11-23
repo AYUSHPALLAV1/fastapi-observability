@@ -8,3 +8,8 @@
 | **Span** | A single unit of work within a trace |
 | **Trace ID** | A unique identifier for a trace, shared across all spans |
 | **Span ID** | A unique identifier for a specific span within a trace |
+| **Exemplar** | A specific trace ID attached to a metric data point, enabling metric-to-trace correlation |
+| **Metric** | A numerical measurement of system behavior over time |
+| **Counter** | A metric that only increases (e.g., total requests) |
+| **Gauge** | A metric that can go up or down (e.g., current requests in progress) |
+| **Histogram** | A metric that samples observations and counts them in buckets (e.g., request duration) |
