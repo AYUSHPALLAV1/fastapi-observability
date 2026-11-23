@@ -48,3 +48,8 @@ services:
     environment:
       APP_NAME: "app-c"
     logging: *default-logging
+
+  prometheus:
+    image: prom/prometheus:v3.3.1
+    ports:
+      - "9090:9090"
