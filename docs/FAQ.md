@@ -30,3 +30,6 @@
 
 ### Q: Why is Tempo configured with endpoint 0.0.0.0 instead of localhost?
 **A**: Starting with Tempo 2.7, OTLP receivers default to localhost for security. Since the FastAPI containers need to reach Tempo over the Docker network (not localhost), we explicitly bind to 0.0.0.0.
+
+### Q: What is the purpose of the inject() function in the /chain endpoint?
+**A**: `inject()` adds the W3C Trace Context headers (traceparent, tracestate) to outgoing HTTP requests. Without it, each downstream service would start a new trace instead of continuing the existing one, breaking the distributed trace chain.
