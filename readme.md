@@ -160,3 +160,7 @@ Log format with trace id and span id, which is overridden by `LoggingInstrumento
 The following image is what the logs look like.
 
 ![Log With Trace ID And Span ID](./images/log-format.png)
+
+#### Span Inject
+
+If you want other services to use the same Trace ID, you have to use `inject` function to add current span information to the header. Because OpenTelemetry FastAPI instrumentation only takes care of the asgi app's request and response, it does not affect any other modules or actions like sending HTTP requests to other servers or function calls.
