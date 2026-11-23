@@ -91,3 +91,11 @@ Grafana provides a great solution, which could observe specific actions in servi
 ![Observability Correlations](./images/observability-correlations.jpeg)
 
 Image Source: [Grafana](https://grafana.com/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/)
+
+### Metrics to Traces
+
+Get Trace ID from an exemplar in metrics, then query in Tempo.
+
+Query: `histogram_quantile(.99,sum(rate(fastapi_requests_duration_seconds_bucket{app_name="app-a", path!="/metrics"}[1m])) by(path, le))`
+
+![Metrics to Traces](./images/metrics-to-traces.png)
