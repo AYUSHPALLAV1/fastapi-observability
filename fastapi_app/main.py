@@ -41,3 +41,9 @@ logging.getLogger("uvicorn.access").addFilter(EndpointFilter())
 async def read_root():
     logging.error("Hello World")
     return {"Hello": "World"}
+
+
+@app.get("/items/{item_id}")
+async def read_item(item_id: int, q: Optional[str] = None):
+    logging.error("items")
+    return {"item_id": item_id, "q": q}
