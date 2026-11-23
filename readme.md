@@ -32,3 +32,14 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
       - [Grafana Data Source](#grafana-data-source-2)
     - [Grafana](#grafana)
   - [Reference](#reference)
+
+## Quick Start
+
+1. Install [Loki Docker Driver](https://grafana.com/docs/loki/latest/send-data/docker-driver/)
+
+   ```bash
+   # For ARM64
+   docker plugin install grafana/loki-docker-driver:3.3.2-arm64 --alias loki --grant-all-permissions
+   # For AMD64
+   docker plugin install grafana/loki-docker-driver:3.3.2-amd64 --alias loki --grant-all-permissions
+   ```
