@@ -107,3 +107,8 @@ async def chain(response: Response):
         )
     logging.info("Chain Finished")
     return {"path": "/chain"}
+
+
+if __name__ == "__main__":
+    # update uvicorn access logger format
+    log_config = uvicorn.config.LOGGING_CONFIG
