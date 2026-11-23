@@ -20,3 +20,7 @@ class QuickstartUser(HttpUser):
     @task(3)
     def random_sleep(self):
         self.client.get("/random_sleep", name="/random_sleep")    
+
+    @task(10)
+    def random_status(self):
+        self.client.get("/random_status", name="/random_status")
