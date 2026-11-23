@@ -3,3 +3,5 @@ import time
 from typing import Tuple
 
 from opentelemetry import trace
+from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import \
+    OTLPSpanExporter
