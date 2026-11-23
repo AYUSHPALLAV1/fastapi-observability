@@ -23,3 +23,8 @@
 | **ASGI** | Asynchronous Server Gateway Interface — Python async web standard |
 | **OpenMetrics** | Evolved Prometheus exposition format supporting exemplars |
 | **W3C Trace Context** | Standard for propagating trace context via HTTP headers |
+| **Derived Field** | A Grafana Loki feature that extracts values from logs using regex |
+| **Node Graph** | A Grafana visualization showing service dependencies from traces |
+| **Scrape** | The process by which Prometheus pulls metrics from targets |
+| **Instrumentation** | The process of adding observability code to an application |
+| **Propagation** | Passing trace context from one service to another |
