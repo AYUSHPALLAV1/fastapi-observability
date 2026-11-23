@@ -69,3 +69,9 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
    # install locust first with `pip install locust` if you don't have it
    locust -f locustfile.py --headless --users 10 --spawn-rate 1 -H http://localhost:8000
    ```
+
+   Or you can send requests with [k6](https://k6.io/):
+
+   ```bash
+   k6 run --vus 1 --duration 300s k6-script.js
+   ```
