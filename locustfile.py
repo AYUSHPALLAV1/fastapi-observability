@@ -24,3 +24,7 @@ class QuickstartUser(HttpUser):
     @task(10)
     def random_status(self):
         self.client.get("/random_status", name="/random_status")
+
+    @task(3)
+    def chain(self):
+        self.client.get("/chain", name="/chain")
