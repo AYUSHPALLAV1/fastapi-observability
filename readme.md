@@ -75,3 +75,9 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
    ```bash
    k6 run --vus 1 --duration 300s k6-script.js
    ```
+
+4. Check predefined dashboard `FastAPI Observability` on Grafana [http://localhost:3000/](http://localhost:3000/) login with `admin:admin`
+
+   Dashboard screenshot:
+
+   ![FastAPI Monitoring Dashboard](./images/dashboard.png)
