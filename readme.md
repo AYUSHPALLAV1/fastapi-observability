@@ -81,3 +81,5 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
    Dashboard screenshot:
 
    ![FastAPI Monitoring Dashboard](./images/dashboard.png)
+
+   The dashboard is also available on [Grafana Dashboards](https://grafana.com/grafana/dashboards/16110).
