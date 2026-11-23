@@ -7,3 +7,4 @@ from typing import Optional
 import httpx
 import uvicorn
 from fastapi import FastAPI, Response
+from opentelemetry.propagate import inject
