@@ -53,3 +53,8 @@ services:
     image: prom/prometheus:v3.3.1
     ports:
       - "9090:9090"
+    volumes:
+      - ./etc/prometheus:/workspace
+    command:
+      - --config.file=/workspace/prometheus.yml
+      - --enable-feature=exemplar-storage
