@@ -69,3 +69,10 @@ async def random_status(response: Response):
     response.status_code = random.choice([200, 200, 300, 400, 500])
     logging.error("random status")
     return {"path": "/random_status"}
+
+
+@app.get("/random_sleep")
+async def random_sleep(response: Response):
+    time.sleep(random.randint(0, 5))
+    logging.error("random sleep")
+    return {"path": "/random_sleep"}
