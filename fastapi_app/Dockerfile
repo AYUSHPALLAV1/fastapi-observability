@@ -4,3 +4,4 @@ RUN pip install uv
 
 WORKDIR /app
 COPY ./ ./
+RUN uv pip install --no-cache --system -r requirements.txt
