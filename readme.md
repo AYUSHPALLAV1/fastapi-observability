@@ -245,3 +245,7 @@ from prometheus_client.openmetrics.exposition import CONTENT_TYPE_LATEST, genera
 def metrics(request: Request) -> Response:
     return Response(generate_latest(REGISTRY), headers={"Content-Type": CONTENT_TYPE_LATEST})
 ```
+
+Metrics with exemplars
+
+![Metrics With Exemplars](./images/metrics-with-exemplars.png)
