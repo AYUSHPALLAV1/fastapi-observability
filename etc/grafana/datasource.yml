@@ -54,3 +54,10 @@ datasources:
             value: compose_service
     readOnly: false
     editable: true
+  - uid: loki
+    orgId: 1
+    name: Loki
+    type: loki
+    typeName: Loki
+    access: proxy
+    url: http://loki:3100
