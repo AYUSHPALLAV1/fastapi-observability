@@ -58,3 +58,6 @@ services:
     command:
       - --config.file=/workspace/prometheus.yml
       - --enable-feature=exemplar-storage
+    depends_on:
+      - loki
+    logging: *default-logging
