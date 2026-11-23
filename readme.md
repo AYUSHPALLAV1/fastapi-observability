@@ -111,3 +111,9 @@ Get Trace ID and tags (here is `service.name`) defined in Tempo data source from
 Get Trace ID from log (regex defined in Loki data source), then query in Tempo.
 
 ![Logs to Traces](./images/logs-to-traces.png)
+
+## Detail
+
+### FastAPI Application
+
+For a more complex scenario, we use three FastAPI applications with the same code in this demo. There is a cross-service action in `/chain` endpoint, which provides a good example of how to use OpenTelemetry SDK and how Grafana presents trace information.
