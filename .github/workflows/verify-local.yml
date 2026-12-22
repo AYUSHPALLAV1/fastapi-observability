@@ -1,0 +1,23 @@
+name: Offline checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          docker compose config --quiet
+          docker build -t local-fastapi-check fastapi_app
+          docker run -d --name app-check -e EXPOSE_PORT=8000 -p 127.0.0.1:8000:8000 local-fastapi-check
+          trap 'docker logs app-check; docker stop app-check' EXIT
+          curl --retry 12 --retry-all-errors --retry-delay 2 --max-time 4 -fsS http://127.0.0.1:8000/
+          curl -fsS http://127.0.0.1:8000/metrics > /tmp/metrics
+          grep -q '^# HELP' /tmp/metrics
