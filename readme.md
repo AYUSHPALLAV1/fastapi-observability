@@ -33,6 +33,19 @@ Observe the FastAPI application with three pillars of observability on [Grafana]
     - [Grafana](#grafana)
   - [Reference](#reference)
 
+## Windows smoke check
+
+Use Docker Desktop in Linux container mode. Check compatibility with the Loki logging driver described below before starting. On systems without plugin support, use a compatible Linux host. After driver setup, run these commands from PowerShell in the repository root.
+
+```powershell
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+Invoke-WebRequest http://localhost:8000/ -UseBasicParsing
+```
+
+Find the request in Grafana and follow its trace ID to related logs. Use the bundled Grafana credentials only on an isolated local demo. Stop services with `docker compose down`.
+
 ## Quick Start
 
 1. Install [Loki Docker Driver](https://grafana.com/docs/loki/latest/send-data/docker-driver/)
