@@ -16,8 +16,8 @@ jobs:
       - run: |
           docker compose config --quiet
           docker build -t local-fastapi-check fastapi_app
-          docker run -d --name app-check -p 127.0.0.1:8000:8000 local-fastapi-check
+          docker run -d --name app-check -e EXPOSE_PORT=8000 -p 127.0.0.1:8000:8000 local-fastapi-check
           trap 'docker logs app-check; docker stop app-check' EXIT
-          curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/
+          curl --retry 12 --retry-all-errors --retry-delay 2 --max-time 4 -fsS http://127.0.0.1:8000/
           curl -fsS http://127.0.0.1:8000/metrics > /tmp/metrics
           grep -q '^# HELP' /tmp/metrics
